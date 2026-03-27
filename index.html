@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЕГЭ Confused Words 30-36 | Карточки</title>
+    <link href="https://cdn.jsdelivr.net/npm/fontsource-roboto@5.0.0/index.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .category-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .category-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .category-btn:hover, .category-btn.active {
+            background: rgba(255,255,255,0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+            gap: 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .flashcard {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .flashcard:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 260px;
+            object-fit: contain;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 15px;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-category {
+            display: inline-block;
+            padding: 5px 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .word-group {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .word-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .word-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .word-en {
+            font-size: 1.15rem;
+            color: #667eea;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .word-ru {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .word-example {
+            font-size: 0.9rem;
+            color: #777;
+            font-style: italic;
+            background: #fff;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+            margin-top: 5px;
+        }
+
+        .difference-box {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 15px;
+            border: 2px solid #ffc107;
+        }
+
+        .difference-title {
+            font-size: 1rem;
+            color: #856404;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .difference-text {
+            font-size: 0.9rem;
+            color: #856404;
+            line-height: 1.6;
+        }
+
+        .flip-hint {
+            text-align: center;
+            padding: 10px;
+            background: #f0f0f0;
+            color: #666;
+            font-size: 0.85rem;
+            border-top: 1px solid #ddd;
+        }
+
+        .card-back {
+            display: none;
+            padding: 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .card-back.active {
+            display: block;
+        }
+
+        .card-front.hidden {
+            display: none;
+        }
+
+        .back-title {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .back-content {
+            line-height: 1.8;
+        }
+
+        .back-content li {
+            margin-bottom: 10px;
+        }
+
+        .icon {
+            font-size: 1.3rem;
+            margin-right: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+
+            .card-content {
+                padding: 20px;
+            }
+
+            .card-title {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎓 ЕГЭ Confused Words 30-36</h1>
+        <p>Интерактивные карточки с переводом и примерами</p>
+    </div>
+
+    <div class="category-nav" id="categoryNav">
+        <button class="category-btn active" data-category="speech">🗣 Речь</button>
+        <button class="category-btn" data-category="study">📚 Учёба</button>
+        <button class="category-btn" data-category="travel">🧳 Путешествия</button>
+        <button class="category-btn" data-category="money">💰 Финансы</button>
+        <button class="category-btn" data-category="medical">🩺 Медицина</button>
+        <button class="category-btn" data-category="emotions">❤ Эмоции</button>
+        <button class="category-btn" data-category="other">📌 Прочее</button>
+    </div>
+
+    <div class="cards-container" id="cardsContainer">
+        <!-- Card 1: Speech Verbs -->
+        <div class="flashcard" data-category="speech" onclick="flipCard(this)">
+            <img class="card-image" src="https://image.qwenlm.ai/public_source/d1197640-3f38-4da7-aa5c-aeda6eb3f8c8/16e76e7b7-01cd-4d7c-9288-a46d25dcbd48.png" alt="Speech verbs">
+            <div class="card-front">
+                <div class="card-content">
+                    <span class="card-category">🗣 Глаголы речи</span>
+                    <h2 class="card-title">Talk, Speak, Tell, Say</h2>
+                    
+                    <div class="word-group">
+                        <div class="word-item">
+                            <div class="word-en">🗣 to talk to/with sb about sth</div>
+                            <div class="word-ru">говорить, разговаривать о чём-то</div>
+                            <div class="word-example">"Can I talk to you about your homework?"</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🌍 to speak to sb of/about sth</div>
+                            <div class="word-ru">разговаривать; говорить на языке</div>
+                            <div class="word-example">"She speaks three languages fluently."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">✍ to say sth to sb</div>
+                            <div class="word-ru">сказать кому-то что-то</div>
+                            <div class="word-example">"He said goodbye to his friends."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">📖 to tell sb sth</div>
+                            <div class="word-ru">рассказать кому-то что-то</div>
+                            <div class="word-example">"Please tell me the truth about yesterday."</div>
+                        </div>
+                    </div>
+
+                    <div class="difference-box">
+                        <div class="difference-title">⚡ Главное отличие:</div>
+                        <div class="difference-text">
+                            <strong>Speak/Talk</strong> — процесс общения<br>
+                            <strong>Say</strong> — произнести слова (без объекта-лица)<br>
+                            <strong>Tell</strong> — рассказать кому-то (требует объекта)
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-hint">🔄 Нажмите, чтобы перевернуть</div>
+            </div>
+            <div class="card-back">
+                <h3 class="back-title">📝 Дополнительные примеры</h3>
+                <ul class="back-content">
+                    <li><span class="icon">✅</span><strong>talk</strong> — "We talked for hours about our future"</li>
+                    <li><span class="icon">✅</span><strong>speak</strong> — "May I speak to the manager, please?"</li>
+                    <li><span class="icon">✅</span><strong>say</strong> — "What did the teacher say about the exam?"</li>
+                    <li><span class="icon">✅</span><strong>tell</strong> — "Tell me a story before bedtime"</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 2: Remember Group -->
+        <div class="flashcard" data-category="speech" onclick="flipCard(this)">
+            <img class="card-image" src="https://image.qwenlm.ai/public_source/d1197640-3f38-4da7-aa5c-aeda6eb3f8c8/16e76e7b7-01cd-4d7c-9288-a46d25dcbd48.png" alt="Memory words">
+            <div class="card-front">
+                <div class="card-content">
+                    <span class="card-category">🧠 Память</span>
+                    <h2 class="card-title">Remind, Recall, Remember</h2>
+                    
+                    <div class="word-group">
+                        <div class="word-item">
+                            <div class="word-en">💡 to remind about sth/to do sth</div>
+                            <div class="word-ru">напомнить о чём-то, напомнить сделать</div>
+                            <div class="word-example">"Please remind me to call my mother tomorrow."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">📸 to remind of sb/sth</div>
+                            <div class="word-ru">напоминать о ком-то/о чём-то</div>
+                            <div class="word-example">"This song reminds me of our summer vacation."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🧠 to recall (doing sth)</div>
+                            <div class="word-ru">вспоминать, припоминать</div>
+                            <div class="word-example">"I can't recall meeting him at the party."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">✅ to remember to do sth</div>
+                            <div class="word-ru">не забыть сделать что-то</div>
+                            <div class="word-example">"Remember to lock the door when you leave."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🕰 to remember doing sth</div>
+                            <div class="word-ru">помнить о чём-либо (из прошлого)</div>
+                            <div class="word-example">"I remember visiting this museum as a child."</div>
+                        </div>
+                    </div>
+
+                    <div class="difference-box">
+                        <div class="difference-title">⚡ Главное отличие:</div>
+                        <div class="difference-text">
+                            <strong>Remind</strong> — напомнить ДРУГОМУ<br>
+                            <strong>Recall</strong> — формальное воспоминание<br>
+                            <strong>Remember</strong> — помнить самому
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-hint">🔄 Нажмите, чтобы перевернуть</div>
+            </div>
+            <div class="card-back">
+                <h3 class="back-title">📝 Конструкции с Remember</h3>
+                <ul class="back-content">
+                    <li><span class="icon">🔮</span><strong>remember to do</strong> — "Did you remember to buy milk?"</li>
+                    <li><span class="icon">📸</span><strong>remember doing</strong> — "I remember closing the window"</li>
+                    <li><span class="icon">💡</span><strong>remind sb to do</strong> — "Remind him to submit the report"</li>
+                    <li><span class="icon">👤</span><strong>remind of</strong> — "You remind me of my brother"</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 3: Ensure Group -->
+        <div class="flashcard" data-category="speech" onclick="flipCard(this)">
+            <img class="card-image" src="https://image.qwenlm.ai/public_source/d1197640-3f38-4da7-aa5c-aeda6eb3f8c8/16e76e7b7-01cd-4d7c-9288-a46d25dcbd48.png" alt="Ensure words">
+            <div class="card-front">
+                <div class="card-content">
+                    <span class="card-category">🛡 Уверенность</span>
+                    <h2 class="card-title">Ensure, Assure, Insure</h2>
+                    
+                    <div class="word-group">
+                        <div class="word-item">
+                            <div class="word-en">✅ to ensure (sth for sb)</div>
+                            <div class="word-ru">обеспечить, гарантировать</div>
+                            <div class="word-example">"The manager ensured safety for all employees."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">💬 to assure (sb of sth)</div>
+                            <div class="word-ru">заверить, убедить (человека)</div>
+                            <div class="word-example">"I assure you of my full support in this matter."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🏠 to insure</div>
+                            <div class="word-ru">застраховать</div>
+                            <div class="word-example">"The house is insured against fire and theft."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">✔ to confirm</div>
+                            <div class="word-ru">подтвердить, проверить</div>
+                            <div class="word-example">"Please confirm your attendance by Friday."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🧠 to convince</div>
+                            <div class="word-ru">убедить</div>
+                            <div class="word-example">"She convinced me that the plan would work."</div>
+                        </div>
+                    </div>
+
+                    <div class="difference-box">
+                        <div class="difference-title">⚡ Главное отличие:</div>
+                        <div class="difference-text">
+                            <strong>Ensure</strong> — гарантировать результат<br>
+                            <strong>Assure</strong> — успокоить ЧЕЛОВЕКА<br>
+                            <strong>Insure</strong> — страхование (финансы)
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-hint">🔄 Нажмите, чтобы перевернуть</div>
+            </div>
+            <div class="card-back">
+                <h3 class="back-title">📝 Дополнительные примеры</h3>
+                <ul class="back-content">
+                    <li><span class="icon">✔</span><strong>confirm</strong> — "The hotel confirmed our reservation"</li>
+                    <li><span class="icon">🧠</span><strong>convince</strong> — "He convinced her to change her mind"</li>
+                    <li><span class="icon">🗨</span><strong>persuade</strong> — "They persuaded us to join the project"</li>
+                    <li><span class="icon">💪</span><strong>insist</strong> — "She insisted on paying the bill"</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 4: Forgive Group -->
+        <div class="flashcard" data-category="speech" onclick="flipCard(this)">
+            <img class="card-image" src="https://image.qwenlm.ai/public_source/d1197640-3f38-4da7-aa5c-aeda6eb3f8c8/16e76e7b7-01cd-4d7c-9288-a46d25dcbd48.png" alt="Forgive words">
+            <div class="card-front">
+                <div class="card-content">
+                    <span class="card-category">🙏 Извинения</span>
+                    <h2 class="card-title">Forgive, Apologize, Excuse</h2>
+                    
+                    <div class="word-group">
+                        <div class="word-item">
+                            <div class="word-en">💖 to forgive (smb for doing)</div>
+                            <div class="word-ru">простить кого-то за что-то</div>
+                            <div class="word-example">"I forgive you for being late to the meeting."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🙇 to apologize (for/to)</div>
+                            <div class="word-ru">извиниться за что-то/перед кем-то</div>
+                            <div class="word-example">"I apologize for the mistake in the report."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🚪 to excuse (smb for)</div>
+                            <div class="word-ru">извинять (за неудобства)</div>
+                            <div class="word-example">"Please excuse me for interrupting your conversation."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">😢 (to feel) sorry</div>
+                            <div class="word-ru">извините; сожалеть</div>
+                            <div class="word-example">"I'm sorry for your loss, it must be very hard."</div>
+                        </div>
+                    </div>
+
+                    <div class="difference-box">
+                        <div class="difference-title">⚡ Главное отличие:</div>
+                        <div class="difference-text">
+                            <strong>Forgive</strong> — простить (жертва)<br>
+                            <strong>Apologize</strong> — извиниться (виновный)<br>
+                            <strong>Excuse</strong> — извинить (вежливость)<br>
+                            <strong>Sorrry</strong> — сожаление
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-hint">🔄 Нажмите, чтобы перевернуть</div>
+            </div>
+            <div class="card-back">
+                <h3 class="back-title">📝 Конструкции</h3>
+                <ul class="back-content">
+                    <li><span class="icon">💖</span><strong>forgive</strong> — "Can you forgive me for forgetting?"</li>
+                    <li><span class="icon">🙇</span><strong>apologize for</strong> — "He apologized for being rude"</li>
+                    <li><span class="icon">🙇</span><strong>apologize to</strong> — "Apologize to your teacher"</li>
+                    <li><span class="icon">🚪</span><strong>excuse</strong> — "Excuse me, could you help me?"</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 5: Offer Group -->
+        <div class="flashcard" data-category="speech" onclick="flipCard(this)">
+            <img class="card-image" src="https://image.qwenlm.ai/public_source/d1197640-3f38-4da7-aa5c-aeda6eb3f8c8/16e76e7b7-01cd-4d7c-9288-a46d25dcbd48.png" alt="Offer words">
+            <div class="card-front">
+                <div class="card-content">
+                    <span class="card-category">💡 Предложения</span>
+                    <h2 class="card-title">Offer, Suggest, Propose, Advise</h2>
+                    
+                    <div class="word-group">
+                        <div class="word-item">
+                            <div class="word-en">🎁 to offer</div>
+                            <div class="word-ru">предлагать (помощь, вещь)</div>
+                            <div class="word-example">"He offered to help me with my luggage."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">💭 to suggest</div>
+                            <div class="word-ru">предлагать, выдвигать идею</div>
+                            <div class="word-example">"I suggest going to the cinema tonight."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">💍 to propose</div>
+                            <div class="word-ru">предлагать; делать предложение</div>
+                            <div class="word-example">"He proposed to her on Valentine's Day."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🧭 to advise</div>
+                            <div class="word-ru">советовать</div>
+                            <div class="word-example">"I advise you to study harder for the exam."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">👍 to recommend</div>
+                            <div class="word-ru">рекомендовать</div>
+                            <div class="word-example">"I recommend this restaurant to all my friends."</div>
+                        </div>
+                    </div>
+
+                    <div class="difference-box">
+                        <div class="difference-title">⚡ Главное отличие:</div>
+                        <div class="difference-text">
+                            <strong>Offer</strong> — предложить помощь/вещь<br>
+                            <strong>Suggest</strong> — выдвинуть идею<br>
+                            <strong>Propose</strong> — формальное предложение<br>
+                            <strong>Advise</strong> — дать совет
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-hint">🔄 Нажмите, чтобы перевернуть</div>
+            </div>
+            <div class="card-back">
+                <h3 class="back-title">📝 Конструкции</h3>
+                <ul class="back-content">
+                    <li><span class="icon">🎁</span><strong>offer</strong> — "She offered me a cup of tea"</li>
+                    <li><span class="icon">💭</span><strong>suggest doing</strong> — "I suggest waiting until tomorrow"</li>
+                    <li><span class="icon">💍</span><strong>propose that</strong> — "He proposed that we leave early"</li>
+                    <li><span class="icon">👍</span><strong>recommend</strong> — "The doctor recommended rest"</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 6: Study Verbs -->
+        <div class="flashcard" data-category="study" onclick="flipCard(this)">
+            <img class="card-image" src="https://image.qwenlm.ai/public_source/d1197640-3f38-4da7-aa5c-aeda6eb3f8c8/19b7f928a-d4d7-4151-a275-7f2f5aaaa986.png" alt="Study verbs">
+            <div class="card-front">
+                <div class="card-content">
+                    <span class="card-category">📚 Учёба</span>
+                    <h2 class="card-title">Learn, Teach, Study</h2>
+                    
+                    <div class="word-group">
+                        <div class="word-item">
+                            <div class="word-en">🧒 to learn sth/to do/about sth</div>
+                            <div class="word-ru">учить(ся), изучать, узнавать</div>
+                            <div class="word-example">"I'm learning to play the guitar this year."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">👩‍🏫 to teach smb (to do sth)</div>
+                            <div class="word-ru">обучать, преподавать</div>
+                            <div class="word-example">"She teaches English at the local school."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">📖 to study sth</div>
+                            <div class="word-ru">учить, изучать, рассматривать</div>
+                            <div class="word-example">"He studies medicine at the university."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">📒 agenda</div>
+                            <div class="word-ru">повестка дня, дневник</div>
+                            <div class="word-example">"The first item on the agenda is the budget."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">📚 curriculum</div>
+                            <div class="word-ru">учебный план</div>
+                            <div class="word-example">"The school curriculum includes art and music."</div>
+                        </div>
+                    </div>
+
+                    <div class="difference-box">
+                        <div class="difference-title">⚡ Главное отличие:</div>
+                        <div class="difference-text">
+                            <strong>Learn</strong> — получать знания (результат)<br>
+                            <strong>Teach</strong> — передавать знания (учитель)<br>
+                            <strong>Study</strong> — процесс изучения (студент)
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-hint">🔄 Нажмите, чтобы перевернуть</div>
+            </div>
+            <div class="card-back">
+                <h3 class="back-title">📚 Учебные термины</h3>
+                <ul class="back-content">
+                    <li><span class="icon">🗺</span><strong>plan</strong> — "We need a study plan for the exam"</li>
+                    <li><span class="icon">🎓</span><strong>course</strong> — "I'm taking a course in programming"</li>
+                    <li><span class="icon">📖</span><strong>review</strong> — "Let's review the material before the test"</li>
+                    <li><span class="icon">🔁</span><strong>repeat</strong> — "Could you repeat that, please?"</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 7: Travel Words -->
+        <div class="flashcard" data-category="travel" onclick="flipCard(this)">
+            <img class="card-image" src="https://image.qwenlm.ai/public_source/d1197640-3f38-4da7-aa5c-aeda6eb3f8c8/157e4513e-0b27-4e4f-b16b-a4c915ff27f1.png" alt="Travel words">
+            <div class="card-front">
+                <div class="card-content">
+                    <span class="card-category">🧳 Путешествия</span>
+                    <h2 class="card-title">Trip, Travel, Journey, Tour</h2>
+                    
+                    <div class="word-group">
+                        <div class="word-item">
+                            <div class="word-en">🧳 trip</div>
+                            <div class="word-ru">поездка туда и обратно</div>
+                            <div class="word-example">"We're planning a weekend trip to the mountains."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">✈ travel</div>
+                            <div class="word-ru">путешествие (процесс)</div>
+                            <div class="word-example">"I love to travel around the world."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🚂 journey</div>
+                            <div class="word-ru">поездка в один конец</div>
+                            <div class="word-example">"The journey from London to Paris takes 3 hours."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🎤 tour</div>
+                            <div class="word-ru">турне, тур, экскурсия</div>
+                            <div class="word-example">"We took a guided tour of the museum."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🚢 cruise</div>
+                            <div class="word-ru">круиз</div>
+                            <div class="word-example">"They went on a Caribbean cruise last summer."</div>
+                        </div>
+                    </div>
+
+                    <div class="difference-box">
+                        <div class="difference-title">⚡ Главное отличие:</div>
+                        <div class="difference-text">
+                            <strong>Trip</strong> — короткая поездка (туда-обратно)<br>
+                            <strong>Journey</strong> — длинное путешествие (в одну сторону)<br>
+                            <strong>Travel</strong> — общее понятие путешествия
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-hint">🔄 Нажмите, чтобы перевернуть</div>
+            </div>
+            <div class="card-back">
+                <h3 class="back-title">🚶 Глаголы прибытия</h3>
+                <ul class="back-content">
+                    <li><span class="icon">🏢</span><strong>arrive at</strong> — "We arrived at the hotel at 6 PM"</li>
+                    <li><span class="icon">🌍</span><strong>arrive in</strong> — "They arrived in Moscow yesterday"</li>
+                    <li><span class="icon">🏡</span><strong>get to</strong> — "How do I get to the station?"</li>
+                    <li><span class="icon">🎯</span><strong>reach</strong> — "We reached the summit before noon"</li>
+                    <li><span class="icon">🚪</span><strong>enter</strong> — "Please enter through the main door"</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 8: Money Words -->
+        <div class="flashcard" data-category="money" onclick="flipCard(this)">
+            <img class="card-image" src="https://image.qwenlm.ai/public_source/d1197640-3f38-4da7-aa5c-aeda6eb3f8c8/1f22bcf61-8774-468f-a0a9-bbd040d4355a.png" alt="Money words">
+            <div class="card-front">
+                <div class="card-content">
+                    <span class="card-category">💰 Финансы</span>
+                    <h2 class="card-title">Buy, Purchase, Pay, Cost</h2>
+                    
+                    <div class="word-group">
+                        <div class="word-item">
+                            <div class="word-en">🛍 to buy</div>
+                            <div class="word-ru">покупать (обычное)</div>
+                            <div class="word-example">"I buy groceries every week at the supermarket."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">💳 to purchase sth</div>
+                            <div class="word-ru">покупать, приобретать (формально)</div>
+                            <div class="word-example">"The company purchased new equipment for the office."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">💵 to pay (for)</div>
+                            <div class="word-ru">платить за, оплачивать</div>
+                            <div class="word-example">"Could you pay the bill, please?"</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">💰 cost (of)</div>
+                            <div class="word-ru">цена, стоимость</div>
+                            <div class="word-example">"What's the cost of this item?"</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">💼 salary</div>
+                            <div class="word-ru">зарплата (фиксированная)</div>
+                            <div class="word-example">"She receives her salary at the end of each month."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🔨 wage</div>
+                            <div class="word-ru">зарплата (почасовая)</div>
+                            <div class="word-example">"He earns an hourly wage at the factory."</div>
+                        </div>
+                    </div>
+
+                    <div class="difference-box">
+                        <div class="difference-title">⚡ Зарплата:</div>
+                        <div class="difference-text">
+                            <strong>Salary</strong> — фиксированная месячная<br>
+                            <strong>Wage</strong> — почасовая/понедельная<br>
+                            <strong>Fee</strong> — плата за услугу<br>
+                            <strong>Fare</strong> — плата за проезд
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-hint">🔄 Нажмите, чтобы перевернуть</div>
+            </div>
+            <div class="card-back">
+                <h3 class="back-title">💸 Lend vs Borrow</h3>
+                <ul class="back-content">
+                    <li><span class="icon">💰</span><strong>lend</strong> — "Can you lend me some money until Friday?"</li>
+                    <li><span class="icon">🤲</span><strong>borrow</strong> — "I borrowed a book from the library"</li>
+                    <li><span class="icon">🏠</span><strong>rent</strong> — "They rent an apartment in the city centre"</li>
+                    <li><span class="icon">👷</span><strong>hire</strong> — "We hired a car for the weekend"</li>
+                    <li><span class="icon">🎓</span><strong>fee</strong> — "The university fee is due next month"</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 9: Medical Words -->
+        <div class="flashcard" data-category="medical" onclick="flipCard(this)">
+            <img class="card-image" src="https://image.qwenlm.ai/public_source/d1197640-3f38-4da7-aa5c-aeda6eb3f8c8/12cae8735-c061-4bc9-a684-25425e07e48b.png" alt="Medical words">
+            <div class="card-front">
+                <div class="card-content">
+                    <span class="card-category">🩺 Медицина</span>
+                    <h2 class="card-title">Treat, Cure, Heal, Recover</h2>
+                    
+                    <div class="word-group">
+                        <div class="word-item">
+                            <div class="word-en">🩺 to treat sb for sth</div>
+                            <div class="word-ru">лечить кого-то от чего-то</div>
+                            <div class="word-example">"The doctor treats patients with heart disease."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🌟 to cure sb of sth</div>
+                            <div class="word-ru">излечить полностью</div>
+                            <div class="word-example">"This medicine cured him of his infection."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🩹 to heal</div>
+                            <div class="word-ru">заживать, исцеляться</div>
+                            <div class="word-example">"The wound is healing well after the surgery."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🎯 to recover from sth</div>
+                            <div class="word-ru">выздоравливать после</div>
+                            <div class="word-example">"She recovered from the flu in two weeks."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🩺 treatment</div>
+                            <div class="word-ru">лечение (процесс)</div>
+                            <div class="word-example">"The treatment lasted for three months."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">📄 prescription</div>
+                            <div class="word-ru">рецепт от врача</div>
+                            <div class="word-example">"The doctor gave me a prescription for antibiotics."</div>
+                        </div>
+                    </div>
+
+                    <div class="difference-box">
+                        <div class="difference-title">⚡ Главное отличие:</div>
+                        <div class="difference-text">
+                            <strong>Treat</strong> — процесс (может не вылечить)<br>
+                            <strong>Cure</strong> — результат (болезнь исчезла)<br>
+                            <strong>Heal</strong> — о ранах, теле<br>
+                            <strong>Recover</strong> — возвращение к норме
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-hint">🔄 Нажмите, чтобы перевернуть</div>
+            </div>
+            <div class="card-back">
+                <h3 class="back-title">💊 Медицинские термины</h3>
+                <ul class="back-content">
+                    <li><span class="icon">🧠</span><strong>therapy</strong> — "She's undergoing physical therapy"</li>
+                    <li><span class="icon">🍯</span><strong>remedy</strong> — "Honey is a natural remedy for cough"</li>
+                    <li><span class="icon">🤒</span><strong>symptom</strong> — "Fever is a common symptom of flu"</li>
+                    <li><span class="icon">🔪</span><strong>surgery</strong> — "The surgery was successful"</li>
+                    <li><span class="icon">🏥</span><strong>patient</strong> — "The patient is resting now"</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 10: Emotions -->
+        <div class="flashcard" data-category="emotions" onclick="flipCard(this)">
+            <img class="card-image" src="https://image.qwenlm.ai/public_source/d1197640-3f38-4da7-aa5c-aeda6eb3f8c8/13ecbfb01-dc70-4ab8-b2b8-7ada44ffd02e.png" alt="Emotions">
+            <div class="card-front">
+                <div class="card-content">
+                    <span class="card-category">❤ Эмоции</span>
+                    <h2 class="card-title">Enjoy, Pleased, Satisfied, Delighted</h2>
+                    
+                    <div class="word-group">
+                        <div class="word-item">
+                            <div class="word-en">🎶 enjoyed</div>
+                            <div class="word-ru">наслаждался (прошедшее)</div>
+                            <div class="word-example">"I really enjoyed the concert last night."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">✅ pleased with</div>
+                            <div class="word-ru">удовлетворённый чем-то</div>
+                            <div class="word-example">"I'm pleased with the results of the test."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🍽 satisfied</div>
+                            <div class="word-ru">удовлетворённый (от satisfy)</div>
+                            <div class="word-example">"Are you satisfied with the service here?"</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">✨ delighted</div>
+                            <div class="word-ru">в восторге, довольный</div>
+                            <div class="word-example">"She was delighted to see her old friends."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">💞 fond (of)</div>
+                            <div class="word-ru">увлечённый, любящий</div>
+                            <div class="word-example">"He's very fond of classical music."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🔥 eager (to do)</div>
+                            <div class="word-ru">жаждущий сделать</div>
+                            <div class="word-example">"The students are eager to learn new things."</div>
+                        </div>
+                    </div>
+
+                    <div class="difference-box">
+                        <div class="difference-title">⚡ Отношение:</div>
+                        <div class="difference-text">
+                            <strong>Fond (of)</strong> — увлечённый, любящий<br>
+                            <strong>Eager (to do)</strong> — жаждущий сделать<br>
+                            <strong>Keen (on)</strong> — увлечённый чем-то<br>
+                            <strong>Sharp</strong> — сообразительный
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-hint">🔄 Нажмите, чтобы перевернуть</div>
+            </div>
+            <div class="card-back">
+                <h3 class="back-title">💖 Оценочные слова</h3>
+                <ul class="back-content">
+                    <li><span class="icon">❤</span><strong>loved</strong> — "She felt loved by her family"</li>
+                    <li><span class="icon">👑</span><strong>admired</strong> — "He is admired for his courage"</li>
+                    <li><span class="icon">🤝</span><strong>respected</strong> — "The teacher is respected by all"</li>
+                    <li><span class="icon">🎯</span><strong>keen on</strong> — "She's keen on playing tennis"</li>
+                    <li><span class="icon">🧠</span><strong>sharp</strong> — "He has a sharp mind for business"</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 11: Family -->
+        <div class="flashcard" data-category="emotions" onclick="flipCard(this)">
+            <img class="card-image" src="https://image.qwenlm.ai/public_source/d1197640-3f38-4da7-aa5c-aeda6eb3f8c8/1a22e586c-a7b8-4ce7-82ad-3a38b6eb7454.png" alt="Family">
+            <div class="card-front">
+                <div class="card-content">
+                    <span class="card-category">👨‍👩‍👧 Семья</span>
+                    <h2 class="card-title">Bring Up, Grow Up</h2>
+                    
+                    <div class="word-group">
+                        <div class="word-item">
+                            <div class="word-en">👶 to bring up</div>
+                            <div class="word-ru">воспитывать, растить кого-то</div>
+                            <div class="word-example">"She was brought up by her grandmother."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🌱 to grow up</div>
+                            <div class="word-ru">расти, вырастать (сам)</div>
+                            <div class="word-example">"I grew up in a small village."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">👨‍👧 to adopt</div>
+                            <div class="word-ru">усыновить / перенимать</div>
+                            <div class="word-example">"They decided to adopt a child."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">💍 single</div>
+                            <div class="word-ru">холостой / единственный</div>
+                            <div class="word-example">"He is still single at the age of 35."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🎯 only</div>
+                            <div class="word-ru">только, единственный</div>
+                            <div class="word-example">"She is the only child in the family."</div>
+                        </div>
+                    </div>
+
+                    <div class="difference-box">
+                        <div class="difference-title">⚡ Статус:</div>
+                        <div class="difference-text">
+                            <strong>single</strong> — холостой / единственный<br>
+                            <strong>only</strong> — только, единственный<br>
+                            <strong>vacant</strong> — свободный (место)<br>
+                            <strong>blank</strong> — пустой (лист)
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-hint">🔄 Нажмите, чтобы перевернуть</div>
+            </div>
+            <div class="card-back">
+                <h3 class="back-title">🎯 Цели и мотивы</h3>
+                <ul class="back-content">
+                    <li><span class="icon">🔍</span><strong>motives</strong> — "What were his motives for doing that?"</li>
+                    <li><span class="icon">❓</span><strong>reasons</strong> — "There are several reasons for this"</li>
+                    <li><span class="icon">🧭</span><strong>intentions</strong> — "Her intentions are good"</li>
+                    <li><span class="icon">🥇</span><strong>purposes</strong> — "The purpose of this meeting is clear"</li>
+                    <li><span class="icon">🏆</span><strong>achieve</strong> — "She achieved her goal"</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 12: Influence -->
+        <div class="flashcard" data-category="other" onclick="flipCard(this)">
+            <img class="card-image" src="https://image.qwenlm.ai/public_source/d1197640-3f38-4da7-aa5c-aeda6eb3f8c8/16e76e7b7-01cd-4d7c-9288-a46d25dcbd48.png" alt="Influence">
+            <div class="card-front">
+                <div class="card-content">
+                    <span class="card-category">💥 Влияние</span>
+                    <h2 class="card-title">Affect, Effect, Impact, Influence</h2>
+                    
+                    <div class="word-group">
+                        <div class="word-item">
+                            <div class="word-en">🌊 to affect</div>
+                            <div class="word-ru">влиять (глагол)</div>
+                            <div class="word-example">"The weather affects my mood greatly."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🎯 effect</div>
+                            <div class="word-ru">влияние, эффект (сущ.)</div>
+                            <div class="word-example">"The effect of the medicine was immediate."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">💣 to impact / impact</div>
+                            <div class="word-ru">влиять или влияние</div>
+                            <div class="word-example">"This decision will impact our future."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">👑 to influence / influence</div>
+                            <div class="word-ru">влиять или влияние</div>
+                            <div class="word-example">"She influences many young people."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🌐 to spread</div>
+                            <div class="word-ru">распространять</div>
+                            <div class="word-example">"News spreads quickly on social media."</div>
+                        </div>
+                    </div>
+
+                    <div class="difference-box">
+                        <div class="difference-title">⚡ Конструкции:</div>
+                        <div class="difference-text">
+                            <strong>have an impact/influence/effect ON</strong> smth<br>
+                            <strong>impact/influence/affect</strong> smth (без предлога)
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-hint">🔄 Нажмите, чтобы перевернуть</div>
+            </div>
+            <div class="card-back">
+                <h3 class="back-title">📈 Изменение</h3>
+                <ul class="back-content">
+                    <li><span class="icon">➕</span><strong>extend</strong> — "We need to extend the deadline"</li>
+                    <li><span class="icon">📏</span><strong>expand</strong> — "The company is expanding rapidly"</li>
+                    <li><span class="icon">📊</span><strong>increase</strong> — "Prices increased by 10%"</li>
+                    <li><span class="icon">🔁</span><strong>continue</strong> — "Please continue with your work"</li>
+                    <li><span class="icon">🛡</span><strong>cover</strong> — "The report covers all aspects"</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 13: Quantity -->
+        <div class="flashcard" data-category="other" onclick="flipCard(this)">
+            <img class="card-image" src="https://image.qwenlm.ai/public_source/d1197640-3f38-4da7-aa5c-aeda6eb3f8c8/16e76e7b7-01cd-4d7c-9288-a46d25dcbd48.png" alt="Quantity">
+            <div class="card-front">
+                <div class="card-content">
+                    <span class="card-category">🔢 Количество</span>
+                    <h2 class="card-title">Many, Much, Few, Little</h2>
+                    
+                    <div class="word-group">
+                        <div class="word-item">
+                            <div class="word-en">🍎 many + исчисляемое</div>
+                            <div class="word-ru">много</div>
+                            <div class="word-example">"There are many students in the classroom."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">💧 much + неисчисляемое</div>
+                            <div class="word-ru">много</div>
+                            <div class="word-example">"I don't have much time to finish this."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">😊 a few + исчисляемое</div>
+                            <div class="word-ru">немного, несколько</div>
+                            <div class="word-example">"I have a few friends coming over tonight."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">😊 a little + неисчисляемое</div>
+                            <div class="word-ru">немного</div>
+                            <div class="word-example">"Could you add a little sugar to my tea?"</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">📦 amount of</div>
+                            <div class="word-ru">количество (неисчисл.)</div>
+                            <div class="word-example">"The amount of water is sufficient."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">👥 number of</div>
+                            <div class="word-ru">количество (исчисл.)</div>
+                            <div class="word-example">"The number of participants is increasing."</div>
+                        </div>
+                    </div>
+
+                    <div class="difference-box">
+                        <div class="difference-title">⚡ Количество (сущ.):</div>
+                        <div class="difference-text">
+                            <strong>amount of</strong> + неисчисляемое<br>
+                            <strong>number of</strong> + исчисляемое<br>
+                            <strong>quantity of</strong> + преимущественно неодуш.
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-hint">🔄 Нажмите, чтобы перевернуть</div>
+            </div>
+            <div class="card-back">
+                <h3 class="back-title">📊 Измерение</h3>
+                <ul class="back-content">
+                    <li><span class="icon">🔢</span><strong>figure</strong> — "The final figure was surprising"</li>
+                    <li><span class="icon">👨‍👩‍👦</span><strong>group</strong> — "A group of tourists arrived"</li>
+                    <li><span class="icon">➕</span><strong>calculate</strong> — "Calculate the total cost"</li>
+                    <li><span class="icon">📏</span><strong>measure</strong> — "Measure the length carefully"</li>
+                    <li><span class="icon">🔢</span><strong>quantify</strong> — "It's hard to quantify the results"</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 14: Connectors -->
+        <div class="flashcard" data-category="other" onclick="flipCard(this)">
+            <img class="card-image" src="https://image.qwenlm.ai/public_source/d1197640-3f38-4da7-aa5c-aeda6eb3f8c8/16e76e7b7-01cd-4d7c-9288-a46d25dcbd48.png" alt="Connectors">
+            <div class="card-front">
+                <div class="card-content">
+                    <span class="card-category">📌 Связки</span>
+                    <h2 class="card-title">Useful Connectors</h2>
+                    
+                    <div class="word-group">
+                        <div class="word-item">
+                            <div class="word-en">🙏 thanks to</div>
+                            <div class="word-ru">благодаря чему-либо/кому-либо</div>
+                            <div class="word-example">"Thanks to your help, we succeeded."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">👯 along with</div>
+                            <div class="word-ru">вместе с, как и</div>
+                            <div class="word-example">"She came along with her friends."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🔄 instead of</div>
+                            <div class="word-ru">вместо, взамен</div>
+                            <div class="word-example">"Let's have tea instead of coffee."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">➕ as well</div>
+                            <div class="word-ru">также</div>
+                            <div class="word-example">"He speaks French as well."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🌧 despite</div>
+                            <div class="word-ru">несмотря на</div>
+                            <div class="word-example">"Despite the rain, we went hiking."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🤔 however</div>
+                            <div class="word-ru">однако</div>
+                            <div class="word-example">"However, there is another option."</div>
+                        </div>
+                    </div>
+
+                    <div class="difference-box">
+                        <div class="difference-title">⚡ Противопоставление:</div>
+                        <div class="difference-text">
+                            <strong>despite / in spite of</strong> — несмотря на<br>
+                            <strong>however / nevertheless</strong> — однако<br>
+                            <strong>although</strong> — хотя (+ подлежащее и сказуемое)<br>
+                            <strong>therefore</strong> — следовательно
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-hint">🔄 Нажмите, чтобы перевернуть</div>
+            </div>
+            <div class="card-back">
+                <h3 class="back-title">✅ Accept vs Except</h3>
+                <ul class="back-content">
+                    <li><span class="icon">✅</span><strong>accept</strong> — "I accept your apology"</li>
+                    <li><span class="icon">❌</span><strong>except (for)</strong> — "Everyone came except for John"</li>
+                    <li><span class="icon">🪑</span><strong>beside</strong> — "Sit beside me"</li>
+                    <li><span class="icon">➕</span><strong>besides</strong> — "Besides, it's too late now"</li>
+                    <li><span class="icon">📈</span><strong>moreover</strong> — "Moreover, it's cheaper"</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 15: Rise vs Raise -->
+        <div class="flashcard" data-category="other" onclick="flipCard(this)">
+            <img class="card-image" src="https://image.qwenlm.ai/public_source/d1197640-3f38-4da7-aa5c-aeda6eb3f8c8/16e76e7b7-01cd-4d7c-9288-a46d25dcbd48.png" alt="Rise Raise">
+            <div class="card-front">
+                <div class="card-content">
+                    <span class="card-category">⬆ Движение</span>
+                    <h2 class="card-title">Rise, Raise, Arise</h2>
+                    
+                    <div class="word-group">
+                        <div class="word-item">
+                            <div class="word-en">📈 to rise (rose, risen)</div>
+                            <div class="word-ru">вставать, повышаться (сам)</div>
+                            <div class="word-example">"The sun rises in the east every morning."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🏋 to raise sth (raised, raised)</div>
+                            <div class="word-ru">поднимать что-то (объект)</div>
+                            <div class="word-example">"Please raise your hand if you have a question."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">💭 to arise (arose, arisen)</div>
+                            <div class="word-ru">возникать</div>
+                            <div class="word-example">"A problem arose during the meeting."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🌱 to grow (grew, grown)</div>
+                            <div class="word-ru">вырастить что-то</div>
+                            <div class="word-example">"She grows vegetables in her garden."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🏠 to bring</div>
+                            <div class="word-ru">принести (сюда)</div>
+                            <div class="word-example">"Bring your book to class tomorrow."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🚶 to take</div>
+                            <div class="word-ru">унести (отсюда)</div>
+                            <div class="word-example">"Take this package to the post office."</div>
+                        </div>
+                    </div>
+
+                    <div class="difference-box">
+                        <div class="difference-title">⚡ Перемещение:</div>
+                        <div class="difference-text">
+                            <strong>bring</strong> — принести (сюда)<br>
+                            <strong>take</strong> — унести (отсюда)<br>
+                            <strong>fetch</strong> — сходить и принести<br>
+                            <strong>carry</strong> — нести (без направления)
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-hint">🔄 Нажмите, чтобы перевернуть</div>
+            </div>
+            <div class="card-back">
+                <h3 class="back-title">🛌 Lie vs Lay</h3>
+                <ul class="back-content">
+                    <li><span class="icon">📚</span><strong>lay</strong> — "Lay the book on the table"</li>
+                    <li><span class="icon">🛌</span><strong>lie</strong> — "I need to lie down for a while"</li>
+                    <li><span class="icon">🤥</span><strong>lie (lied)</strong> — "Don't lie to me"</li>
+                    <li><span class="icon">💪</span><strong>insist on</strong> — "He insisted on paying"</li>
+                    <li><span class="icon">🏋</span><strong>persist in</strong> — "She persisted in her efforts"</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 16: Look Group -->
+        <div class="flashcard" data-category="other" onclick="flipCard(this)">
+            <img class="card-image" src="https://image.qwenlm.ai/public_source/d1197640-3f38-4da7-aa5c-aeda6eb3f8c8/16e76e7b7-01cd-4d7c-9288-a46d25dcbd48.png" alt="Look Group">
+            <div class="card-front">
+                <div class="card-content">
+                    <span class="card-category">👀 Зрение</span>
+                    <h2 class="card-title">Look, See, Watch, View</h2>
+                    
+                    <div class="word-group">
+                        <div class="word-item">
+                            <div class="word-en">👁 to look at</div>
+                            <div class="word-ru">смотреть на (намеренно)</div>
+                            <div class="word-example">"Look at this beautiful painting!"</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">👀 to see</div>
+                            <div class="word-ru">видеть (результат)</div>
+                            <div class="word-example">"I can see a bird in the tree."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">📺 to watch</div>
+                            <div class="word-ru">наблюдать (за движением)</div>
+                            <div class="word-example">"We watch TV every evening."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">😳 to stare at</div>
+                            <div class="word-ru">пристально смотреть</div>
+                            <div class="word-example">"Don't stare at people, it's rude."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">⚡ to glance at</div>
+                            <div class="word-ru">взглянуть (быстро)</div>
+                            <div class="word-example">"He glanced at his watch nervously."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🕵 to observe</div>
+                            <div class="word-ru">наблюдать</div>
+                            <div class="word-example">"Scientists observe the behaviour of animals."</div>
+                        </div>
+                    </div>
+
+                    <div class="difference-box">
+                        <div class="difference-title">⚡ Ещё слова:</div>
+                        <div class="difference-text">
+                            <strong>gaze</strong> — смотреть не отрываясь<br>
+                            <strong>peer</strong> — всматриваться<br>
+                            <strong>glare</strong> — грозно смотреть<br>
+                            <strong>spot</strong> — заметить
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-hint">🔄 Нажмите, чтобы перевернуть</div>
+            </div>
+            <div class="card-back">
+                <h3 class="back-title">🔍 Поиск</h3>
+                <ul class="back-content">
+                    <li><span class="icon">🕵</span><strong>seek</strong> — "They seek the truth"</li>
+                    <li><span class="icon">🙋</span><strong>ask for</strong> — "Ask for help if you need it"</li>
+                    <li><span class="icon">🔍</span><strong>search for</strong> — "Police searched for the suspect"</li>
+                    <li><span class="icon">👀</span><strong>look for</strong> — "I'm looking for my keys"</li>
+                    <li><span class="icon">🔎</span><strong>find</strong> — "I finally found my passport"</li>
+                    <li><span class="icon">🌍</span><strong>discover</strong> — "Columbus discovered America"</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 17: Similar Words -->
+        <div class="flashcard" data-category="other" onclick="flipCard(this)">
+            <img class="card-image" src="https://image.qwenlm.ai/public_source/d1197640-3f38-4da7-aa5c-aeda6eb3f8c8/16e76e7b7-01cd-4d7c-9288-a46d25dcbd48.png" alt="Similar Words">
+            <div class="card-front">
+                <div class="card-content">
+                    <span class="card-category">🧩 Сходство</span>
+                    <h2 class="card-title">Similar, Like, Alike, Same</h2>
+                    
+                    <div class="word-group">
+                        <div class="word-item">
+                            <div class="word-en">🪞 similar</div>
+                            <div class="word-ru">похожий, схожий</div>
+                            <div class="word-example">"Your bag is similar to mine."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🔗 like</div>
+                            <div class="word-ru">как (союз при сравнении)</div>
+                            <div class="word-example">"She looks like her mother."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🧬 alike</div>
+                            <div class="word-ru">одинаковый, одинаково</div>
+                            <div class="word-example">"The twins look exactly alike."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">✅ same as</div>
+                            <div class="word-ru">то же самое, такой же</div>
+                            <div class="word-example">"This is the same as the one I lost."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">👋 familiar</div>
+                            <div class="word-ru">хорошо знакомый</div>
+                            <div class="word-example">"This place looks familiar to me."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">📌 such as</div>
+                            <div class="word-ru">такой, как (для примеров)</div>
+                            <div class="word-example">"I like fruits such as apples and oranges."</div>
+                        </div>
+                    </div>
+
+                    <div class="difference-box">
+                        <div class="difference-title">⚡ Примеры:</div>
+                        <div class="difference-text">
+                            <strong>such as</strong> — такой, как (для примеров)<br>
+                            <strong>familiar to</strong> — знаком кому-то<br>
+                            <strong>familiar with</strong> — знаком с чем-то
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-hint">🔄 Нажмите, чтобы перевернуть</div>
+            </div>
+            <div class="card-back">
+                <h3 class="back-title">⏳ Наречия</h3>
+                <ul class="back-content">
+                    <li><span class="icon">🤷</span><strong>merely</strong> — "I'm merely explaining the situation"</li>
+                    <li><span class="icon">❄</span><strong>rarely</strong> — "I rarely eat fast food"</li>
+                    <li><span class="icon">🎯</span><strong>nearly</strong> — "It's nearly 5 o'clock"</li>
+                    <li><span class="icon">🚫</span><strong>hardly</strong> — "I hardly know him"</li>
+                    <li><span class="icon">🕓</span><strong>around</strong> — "There were around 50 people"</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 18: Divide Group -->
+        <div class="flashcard" data-category="other" onclick="flipCard(this)">
+            <img class="card-image" src="https://image.qwenlm.ai/public_source/d1197640-3f38-4da7-aa5c-aeda6eb3f8c8/16e76e7b7-01cd-4d7c-9288-a46d25dcbd48.png" alt="Divide Group">
+            <div class="card-front">
+                <div class="card-content">
+                    <span class="card-category">🔄 Деление</span>
+                    <h2 class="card-title">Divide, Split, Share, Separate</h2>
+                    
+                    <div class="word-group">
+                        <div class="word-item">
+                            <div class="word-en">➗ to divide</div>
+                            <div class="word-ru">разделять</div>
+                            <div class="word-example">"Divide the cake into equal parts."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🧵 to split (up)</div>
+                            <div class="word-ru">разделяться, раскалываться</div>
+                            <div class="word-example">"They decided to split up last year."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">👯 to share (with)</div>
+                            <div class="word-ru">делить, разделять</div>
+                            <div class="word-example">"Please share your ideas with the group."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🔀 to separate (from)</div>
+                            <div class="word-ru">отделять, разделять</div>
+                            <div class="word-example">"Separate the white clothes from the coloured ones."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🌀 to involve</div>
+                            <div class="word-ru">вовлекать, задействовать</div>
+                            <div class="word-example">"The project involves many people."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🪙 to belong (to)</div>
+                            <div class="word-ru">принадлежать</div>
+                            <div class="word-example">"This book belongs to the library."</div>
+                        </div>
+                    </div>
+
+                    <div class="difference-box">
+                        <div class="difference-title">⚡ Конструкции:</div>
+                        <div class="difference-text">
+                            <strong>divide among/between</strong> — делить между<br>
+                            <strong>split between</strong> — распределять между<br>
+                            <strong>separate into</strong> — разделять на части
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-hint">🔄 Нажмите, чтобы перевернуть</div>
+            </div>
+            <div class="card-back">
+                <h3 class="back-title">🧭 Пространство</h3>
+                <ul class="back-content">
+                    <li><span class="icon">🚂</span><strong>track</strong> — "The train left the track"</li>
+                    <li><span class="icon">🚗</span><strong>road</strong> — "Be careful on the road"</li>
+                    <li><span class="icon">🥾</span><strong>path</strong> — "Follow the path through the forest"</li>
+                    <li><span class="icon">🧭</span><strong>way</strong> — "This is the way to the station"</li>
+                    <li><span class="icon">🏠</span><strong>close to</strong> — "My house is close to the school"</li>
+                    <li><span class="icon">🚶</span><strong>nearby</strong> — "There's a cafe nearby"</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 19: Gestures -->
+        <div class="flashcard" data-category="other" onclick="flipCard(this)">
+            <img class="card-image" src="https://image.qwenlm.ai/public_source/d1197640-3f38-4da7-aa5c-aeda6eb3f8c8/16e76e7b7-01cd-4d7c-9288-a46d25dcbd48.png" alt="Gestures">
+            <div class="card-front">
+                <div class="card-content">
+                    <span class="card-category">🧍 Жесты</span>
+                    <h2 class="card-title">Gesture, Sign, Signal</h2>
+                    
+                    <div class="word-group">
+                        <div class="word-item">
+                            <div class="word-en">✋ gesture</div>
+                            <div class="word-ru">жест (рук, тела)</div>
+                            <div class="word-example">"He made a friendly gesture towards us."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🪧 sign</div>
+                            <div class="word-ru">знак, вывеска</div>
+                            <div class="word-example">"Look at the road sign carefully."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🕺 movement</div>
+                            <div class="word-ru">движение</div>
+                            <div class="word-example">"The dancer's movements were graceful."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🚦 signal</div>
+                            <div class="word-ru">сигнал</div>
+                            <div class="word-example">"Wait for the traffic signal to turn green."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">👍 to nod</div>
+                            <div class="word-ru">кивать (согласие)</div>
+                            <div class="word-example">"She nodded in agreement."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🙇 to bow</div>
+                            <div class="word-ru">наклонить голову в поклоне</div>
+                            <div class="word-example">"The actors bowed to the audience."</div>
+                        </div>
+                    </div>
+
+                    <div class="difference-box">
+                        <div class="difference-title">⚡ Движения головы:</div>
+                        <div class="difference-text">
+                            <strong>nod</strong> — кивать (согласие) 👍<br>
+                            <strong>bow</strong> — наклонить голову в поклоне 🙇<br>
+                            <strong>bend</strong> — согнуться, склониться 🤸
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-hint">🔄 Нажмите, чтобы перевернуть</div>
+            </div>
+            <div class="card-back">
+                <h3 class="back-title">📝 Recipe vs Receipt</h3>
+                <ul class="back-content">
+                    <li><span class="icon">🍰</span><strong>recipe</strong> — "This is my grandmother's recipe"</li>
+                    <li><span class="icon">🧾</span><strong>receipt</strong> — "Keep the receipt for your records"</li>
+                    <li><span class="icon">📄</span><strong>prescription</strong> — "Take this prescription to the pharmacy"</li>
+                    <li><span class="icon">🎬</span><strong>reception</strong> — "The film's reception was positive"</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 20: Continue Group -->
+        <div class="flashcard" data-category="other" onclick="flipCard(this)">
+            <img class="card-image" src="https://image.qwenlm.ai/public_source/d1197640-3f38-4da7-aa5c-aeda6eb3f8c8/16e76e7b7-01cd-4d7c-9288-a46d25dcbd48.png" alt="Continue">
+            <div class="card-front">
+                <div class="card-content">
+                    <span class="card-category">🔁 Продолжение</span>
+                    <h2 class="card-title">Continue, Remain, Last</h2>
+                    
+                    <div class="word-group">
+                        <div class="word-item">
+                            <div class="word-en">🔁 to continue</div>
+                            <div class="word-ru">продолжить</div>
+                            <div class="word-example">"Please continue with your presentation."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">⏳ to remain</div>
+                            <div class="word-ru">оставаться (на уровне)</div>
+                            <div class="word-example">"He remained silent during the meeting."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">📏 to lengthen</div>
+                            <div class="word-ru">удлинять</div>
+                            <div class="word-example">"They decided to lengthen the skirt."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">✖2 to double</div>
+                            <div class="word-ru">удваивать</div>
+                            <div class="word-example">"The company doubled its profits this year."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">🛡 to cover</div>
+                            <div class="word-ru">покрывать, охватывать</div>
+                            <div class="word-example">"The report covers all important aspects."</div>
+                        </div>
+                        <div class="word-item">
+                            <div class="word-en">📊 to increase</div>
+                            <div class="word-ru">увеличивать(ся)</div>
+                            <div class="word-example">"Prices increased by 10 percent."</div>
+                        </div>
+                    </div>
+
+                    <div class="difference-box">
+                        <div class="difference-title">⚡ Охват:</div>
+                        <div class="difference-text">
+                            <strong>cover</strong> — покрывать, охватывать 🛡<br>
+                            <strong>spread</strong> — распространять 🌐<br>
+                            <strong>extend</strong> — расширять ➕
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-hint">🔄 Нажмите, чтобы перевернуть</div>
+            </div>
+            <div class="card-back">
+                <h3 class="back-title">🗺 Районы</h3>
+                <ul class="back-content">
+                    <li><span class="icon">🏘</span><strong>district</strong> — "She lives in the business district"</li>
+                    <li><span class="icon">📍</span><strong>area</strong> — "This is a residential area"</li>
+                    <li><span class="icon">🌍</span><strong>region</strong> — "The region is known for wine"</li>
+                    <li><span class="icon">🔧</span><strong>part</strong> — "Which part of the city?"</li>
+                </ul>
+                <h3 class="back-title" style="margin-top: 20px;">🧭 Мнения</h3>
+                <ul class="back-content">
+                    <li><span class="icon">🔭</span><strong>outlook</strong> — "His outlook on life is positive"</li>
+                    <li><span class="icon">🗣</span><strong>opinion</strong> — "What's your opinion on this?"</li>
+                    <li><span class="icon">💡</span><strong>point</strong> — "That's a good point"</li>
+                    <li><span class="icon">❤</span><strong>attitude</strong> — "Her attitude towards work is excellent"</li>
+                    <li><span class="icon">🙏</span><strong>belief</strong> — "It's my belief that honesty is best"</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function flipCard(card) {
+            const front = card.querySelector('.card-front');
+            const back = card.querySelector('.card-back');
+            
+            if (front.classList.contains('hidden')) {
+                front.classList.remove('hidden');
+                back.classList.remove('active');
+            } else {
+                front.classList.add('hidden');
+                back.classList.add('active');
+            }
+        }
+
+        // Category filtering
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const cards = document.querySelectorAll('.flashcard');
+
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active button
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const category = btn.dataset.category;
+
+                // Filter cards
+                cards.forEach(card => {
+                    if (category === 'all' || card.dataset.category === category) {
+                        card.style.display = 'block';
+                        card.style.animation = 'fadeIn 0.5s ease';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Add fade-in animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
+
